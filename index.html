@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF Chatbot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout">
+
+    <aside class="sidebar">
+      <h1 class="brand">PDF Chatbot</h1>
+      <p class="tagline">Ask questions. Answers come only from your document.</p>
+
+      <section class="doccard" aria-live="polite">
+        <div class="doc-head">
+          <span id="statusDot" class="dot" title="Server status"></span>
+          <span id="docName" class="doc-name">Loading document…</span>
+        </div>
+        <dl class="stats">
+          <div><dt>Pages</dt><dd id="statPages">–</dd></div>
+          <div><dt>Chunks</dt><dd id="statChunks">–</dd></div>
+          <div><dt>Vectors</dt><dd id="statVectors">–</dd></div>
+        </dl>
+        <p id="statusText" class="status-text">Checking server…</p>
+      </section>
+
+      <div class="side-section">
+        <h2>Use your own PDF</h2>
+        <input id="fileInput" type="file" accept="application/pdf,.pdf" hidden>
+        <button id="uploadBtn" type="button" class="upload-btn">Upload a PDF</button>
+        <p id="uploadMsg" class="upload-msg" aria-live="polite">Up to 20 MB. Text PDFs only.</p>
+      </div>
+
+      <div class="side-section">
+        <h2>Try asking</h2>
+        <div id="suggestions" class="suggestions">
+          <button type="button" class="chip">What is this document about?</button>
+          <button type="button" class="chip">Summarize the main points</button>
+          <button type="button" class="chip">What are the key terms defined?</button>
+        </div>
+      </div>
+
+      <button id="clearBtn" type="button" class="ghost-btn">Clear chat</button>
+    </aside>
+
+    <main class="chat">
+      <div id="messages" class="messages" role="log" aria-live="polite">
+        <div id="empty" class="empty">
+          <p class="empty-title">Ask your first question</p>
+          <p class="empty-text">Type below or pick a suggestion. Each answer shows how many passages it was based on.</p>
+        </div>
+      </div>
+
+      <form id="askForm" class="composer" autocomplete="off">
+        <textarea id="question" rows="1" maxlength="2000" placeholder="Ask about the document…" aria-label="Your question"></textarea>
+        <button id="sendBtn" type="submit" class="send">Send</button>
+      </form>
+      <p class="hint">Enter to send · Shift+Enter for a new line</p>
+    </main>
+
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
